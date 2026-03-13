@@ -1,6 +1,6 @@
 package imc;
 
-public abstract class Data {
+public class Data {
 	protected int dia;
 	protected int mes;
 	protected int ano;

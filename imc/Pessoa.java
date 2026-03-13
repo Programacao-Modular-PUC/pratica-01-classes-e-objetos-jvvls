@@ -1,16 +1,15 @@
 package imc;
-import java.math.*;
 import java.util.Calendar;
 
 
 public  class Pessoa {
-	protected char nome;
-	protected char sobrenome;
+	protected String nome;
+	protected String sobrenome;
 	protected int idade;
 	protected double altura;
 	protected double peso;
 	protected double imc;
-	protected abstract Data dataNascimento(int dia, int mes, int ano);
+	protected Data dataNascimento;
 	
 	
 	public Pessoa(String nome2, String sobrenome2, double altura2, int peso2, int dia, int mes, int ano) {
@@ -19,8 +18,8 @@ public  class Pessoa {
 		this.altura = altura2;
 		this.peso = peso2;
 		this.imc = calcularIMC();
-		this.dataNascimento(dia, mes, ano);
-		this.idade = calculaIdade(this.dataNascimento(dia, mes, ano));
+		this.dataNascimento = new Data(dia, mes, ano);
+		this.idade = calculaIdade(this.dataNascimento);
 }
 	
 	public int calculaIdade(Data data) {
@@ -76,16 +75,16 @@ public  class Pessoa {
 
 	}
 	
-	public char getNome() {
+	public String getNome() {
 		return nome;
 	}
-	public void setNome(char nome) {
+	public void setNome(String nome) {
 		this.nome = nome;
 	}
-	public char getSobrenome() {
+	public String getSobrenome() {
 		return sobrenome;
 	}
-	public void setSobrenome(char sobrenome) {
+	public void setSobrenome(String sobrenome) {
 		this.sobrenome = sobrenome;
 	}
 	public int getIdade() {
