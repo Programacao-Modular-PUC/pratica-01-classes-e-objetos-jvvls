@@ -1,13 +1,24 @@
-package imc;
+gitpackage imc;
+import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Pessoa p1 = new Pessoa('J', 'S', 21, 1.75, 80, 0);
+        Pessoa[] pessoas = new Pessoa[10];
+        Scanner sc = new Scanner(System.in);
+        
+        for (int i = 0; i < 10; i++) {
+        	char nome = sc.next();
+        	char sobrenome = sc.next();
+        	double altura = sc.nextDouble();
+        	int peso = sc.nextInt();
+        	int dia = sc.nextInt();
+        	int mes = sc.nextInt();
+        	int ano = sc.nextInt();
 
-        System.out.println("IMC: " + p1.calcularIMC());
-        System.out.println("Classificação: " + p1.informaObesidade());
+        	pessoas[i] = new Pessoa(nome, sobrenome, altura, peso, dia, mes, ano);
+        }
 
     }
 

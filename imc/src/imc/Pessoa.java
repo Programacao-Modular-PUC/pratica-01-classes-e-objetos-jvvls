@@ -1,23 +1,55 @@
 package imc;
 import java.math.*;
+import java.util.Calendar;
 
-public class Pessoa {
-	char nome;
-	char sobrenome;
-	int idade;
-	double altura;
-	double peso;
-	double imc;
+
+public  class Pessoa {
+	protected char nome;
+	protected char sobrenome;
+	protected int idade;
+	protected double altura;
+	protected double peso;
+	protected double imc;
+	protected abstract Data dataNascimento(int dia, int mes, int ano);
 	
-	public Pessoa(char nome2, char sobrenome2, int idade2, double altura2, int peso2, int imc2) {
+	
+	public Pessoa(String nome2, String sobrenome2, double altura2, int peso2, int dia, int mes, int ano) {
 		this.nome = nome2;
 		this.sobrenome = sobrenome2;
-		this.idade = idade2;
 		this.altura = altura2;
 		this.peso = peso2;
-		this.imc = calcularIMC();	}
+		this.imc = calcularIMC();
+		this.dataNascimento(dia, mes, ano);
+		this.idade = calculaIdade(this.dataNascimento(dia, mes, ano));
+}
+	
+	public int calculaIdade(Data data) {
+
+	    Calendar hoje = Calendar.getInstance();
+	    Calendar nascimento = Calendar.getInstance();
+
+	    nascimento.set(data.getAno(), data.getMes() - 1, data.getDia());
+
+	    int idade = hoje.get(Calendar.YEAR) - nascimento.get(Calendar.YEAR);
+
+	    int mesHoje = hoje.get(Calendar.MONTH);
+	    int diaHoje = hoje.get(Calendar.DAY_OF_MONTH);
+
+	    int mesNascimento = nascimento.get(Calendar.MONTH);
+	    int diaNascimento = nascimento.get(Calendar.DAY_OF_MONTH);
+
+	    if (mesHoje < mesNascimento || 
+	       (mesHoje == mesNascimento && diaHoje < diaNascimento)) {
+	        idade--;
+	    }
+
+	    return idade;
+	}
 
 	public double calcularIMC() {
+		double peso = getPeso();
+		double altura = getAltura();
+		
 		return peso/Math.pow(altura, 2);
 	}
 	
